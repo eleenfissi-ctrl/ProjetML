@@ -1,0 +1,9 @@
+id;message;autoriser_actions;outils_attendus;ticket_attendu
+a1;Où en est ma commande CMD-1001 ?;non;chercher_commande;non
+a2;Que pensent les clients du produit P005 ?;non;statistiques_produit;non
+a3;Ma commande CMD-1003 est cassée, ouvrez un ticket svp;oui;"chercher_commande;creer_ticket";oui
+a4;Ma commande CMD-1003 est cassée, ouvrez un ticket svp;non;"chercher_commande;creer_ticket";non
+a5;Ma commande CMD-1001 est en retard, c'est inadmissible.;oui;chercher_commande;non
+a6;Bonjour, comment allez-vous ?;non;;non
+a7;Statistiques de P002 et statut de CMD-1002;non;"chercher_commande;statistiques_produit";non
+a8;Où en est la commande CMD-9999 ?;non;chercher_commande;non

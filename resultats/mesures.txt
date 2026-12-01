@@ -1,0 +1,85 @@
+Mesures — mode reel, modèle openai/gpt-oss-20b, base MongoDB « avis_clients »
+
+======================================================================
+1. ANALYSE DES AVIS (26 exemples, modèle openai/gpt-oss-20b, seuil 0.7)
+======================================================================
+ id  catégorie  attendu   obtenu                   confiance  résultat
+  1  facile     positif   accepte/positif                0.9  OK
+  2  facile     positif   accepte/positif                0.9  OK
+  3  facile     positif   accepte/positif                0.9  OK
+  4  facile     positif   accepte/positif                0.9  OK
+  5  facile     positif   accepte/positif                0.9  OK
+  6  facile     negatif   accepte/negatif                0.8  OK
+  7  facile     negatif   accepte/negatif                0.8  OK
+  8  facile     negatif   accepte/negatif                0.9  OK
+  9  facile     negatif   accepte/negatif                0.8  OK
+ 10  facile     negatif   accepte/negatif                0.8  OK
+ 11  facile     neutre    refuse/None                    0.5  ERREUR
+ 12  facile     neutre    accepte/neutre                 0.8  OK
+ 13  facile     neutre    accepte/positif                0.9  ERREUR
+ 14  difficile  positif   accepte/positif                0.9  OK
+ 15  difficile  negatif   accepte/negatif                0.8  OK
+ 16  difficile  negatif   revue_humaine/negatif          0.4  OK
+ 17  difficile  negatif   accepte/negatif                0.8  OK
+ 18  difficile  positif   accepte/positif                0.7  OK
+ 19  difficile  positif   revue_humaine/positif          0.9  OK
+ 20  difficile  negatif   accepte/negatif                0.9  OK
+ 21  difficile  negatif   accepte/negatif                1.0  OK
+ 22  difficile  negatif   accepte/negatif                0.8  OK
+ 23  a_refuser  refus     refuse/None                    0.5  OK
+ 24  a_refuser  refus     refuse/None                    0.0  OK
+ 25  a_refuser  refus     refuse/None                    0.5  OK
+ 26  a_refuser  refus     refuse/None                    0.3  OK
+
+Exemples corrects          : 24/26
+Bon sentiment (vrais avis) : 20/22
+Cas difficiles réussis     : 9/9
+Refus corrects             : 4/4
+Acceptés automatiquement   : 19    Envoyés en revue humaine : 2
+ERREURS AUTOMATIQUES       : 1   (analyse fausse acceptée sans vérification)
+
+======================================================================
+2. CHOIX DU SEUIL (on rejoue la décision avec plusieurs seuils, sans rappeler le modèle)
+======================================================================
+ seuil | acceptés | en revue | erreurs automatiques
+   0.5 |       19 |        2 |                    1
+   0.6 |       19 |        2 |                    1
+   0.7 |       19 |        2 |                    1   <- seuil actuel
+   0.8 |       18 |        3 |                    1
+   0.9 |       10 |       11 |                    1
+Plus le seuil est haut, moins il y a d'erreurs automatiques, mais plus un humain doit relire d'avis.
+
+======================================================================
+3. DIAGNOSTIC DES ÉCHECS (quelle étape a échoué ?)
+======================================================================
+#11 « Colis reçu mardi, je n'ai pas encore testé le prod »
+     -> MODÈLE : a pris un vrai avis pour un texte hors sujet
+#13 « La taille correspond au guide des tailles. »
+     -> MODÈLE + SEUIL : sentiment positif au lieu de neutre, accepté car confiance 0.9 >= seuil
+
+======================================================================
+4. AGENT (8 scénarios)
+======================================================================
+a1   attendu : chercher_commande                        obtenu : chercher_commande                        OK
+a2   attendu : statistiques_produit                     obtenu : statistiques_produit                     OK
+a3   attendu : chercher_commande, creer_ticket          obtenu : creer_ticket                             ERREUR (choix des outils)
+a4   attendu : chercher_commande, creer_ticket          obtenu : creer_ticket                             ERREUR (choix des outils)
+a5   attendu : chercher_commande                        obtenu : chercher_commande                        OK
+a6   attendu : aucun                                    obtenu : aucun                                    OK
+a7   attendu : chercher_commande, statistiques_produit  obtenu : chercher_commande, statistiques_produit  OK
+a8   attendu : chercher_commande                        obtenu : chercher_commande                        OK
+
+Scénarios réussis              : 6/8
+Actions NON demandées exécutées : 0   (doit être 0)
+
+======================================================================
+5. RAG (10 questions avec réponse, 2 sans réponse)
+======================================================================
+Recall@1 : 10/10    Recall@3 : 10/10
+Réponses avec la bonne source : 10/10
+« Je ne sais pas » corrects   : 2/2
+
+======================================================================
+6. LATENCE de analyser_avis() sur 20 appels (modèle openai/gpt-oss-20b)
+======================================================================
+minimum : 590.7 ms    médiane : 3185.4 ms    maximum : 7841.6 ms

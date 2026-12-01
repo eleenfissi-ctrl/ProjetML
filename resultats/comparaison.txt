@@ -1,0 +1,16 @@
+
+======================================================================
+7. COMPARAISON : openai/gpt-oss-20b contre qwen/qwen3.8-27b (même consigne, même seuil, mêmes tests)
+======================================================================
+                                 openai/gpt-oss-20b       qwen/qwen3.8-27b   écart
+Exemples corrects                                23                     24      +1
+Bon sentiment                                    19                     20      +1
+Refus corrects                                    4                      4      +0
+Erreurs automatiques                              2                      2      +0
+Latence médiane                              929 ms                1331 ms
+
+Écart : 1 exemple(s) sur 26.
+Exemples où les deux modèles ne sont pas d'accord :
+  #11 réussi seulement par qwen/qwen3.8-27b : « Colis reçu mardi, je n'ai pas encore testé le prod »
+  #18 réussi seulement par qwen/qwen3.8-27b : « Livraison lente mais le produit est vraiment excel »
+  #19 réussi seulement par openai/gpt-oss-20b : « Parfait, rien à redire. »

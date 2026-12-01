@@ -1,0 +1,21 @@
+numero;produit_id;produit;statut;livraison_prevue;montant_eur
+CMD-1001;P001;Cafetière Aroma;en retard;2026-11-23;166.47
+CMD-1002;P002;Casque audio Nova;livrée;;116.5
+CMD-1003;P004;Veste imperméable Brume;livrée;;107.68
+CMD-1004;P002;Casque audio Nova;en retard;2026-11-26;153.67
+CMD-1005;P004;Veste imperméable Brume;en retard;2026-11-28;157.62
+CMD-1006;P002;Casque audio Nova;expédiée;2026-11-26;81.78
+CMD-1007;P001;Cafetière Aroma;en préparation;2026-11-20;141.08
+CMD-1008;P005;Aspirateur Zéphyr;en préparation;2026-11-22;144.59
+CMD-1009;P003;Lampe de bureau Lumi;en retard;2026-11-27;134.73
+CMD-1010;P004;Veste imperméable Brume;en retard;2026-11-24;136.23
+CMD-1011;P005;Aspirateur Zéphyr;en retard;2026-11-20;160.5
+CMD-1012;P001;Cafetière Aroma;en préparation;2026-11-20;98.68
+CMD-1013;P003;Lampe de bureau Lumi;en retard;2026-11-28;156.69
+CMD-1014;P004;Veste imperméable Brume;en retard;2026-11-27;75.5
+CMD-1015;P005;Aspirateur Zéphyr;en retard;2026-11-27;56.41
+CMD-1016;P003;Lampe de bureau Lumi;en préparation;2026-11-22;178.55
+CMD-1017;P002;Casque audio Nova;livrée;;174.31
+CMD-1018;P005;Aspirateur Zéphyr;en préparation;2026-11-28;52.99
+CMD-1019;P005;Aspirateur Zéphyr;livrée;;64.88
+CMD-1020;P001;Cafetière Aroma;en retard;2026-11-28;178.36

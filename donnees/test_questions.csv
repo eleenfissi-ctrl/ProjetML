@@ -1,0 +1,13 @@
+id;question;source_attendue
+q1;Combien de temps ai-je pour retourner un article ?;delai-de-retour
+q2;Le retour est-il gratuit ?;frais-de-retour
+q3;Quand vais-je être remboursé ?;remboursement
+q4;Combien coûte la livraison ?;frais-de-livraison
+q5;Combien de jours pour être livré ?;delais-de-livraison
+q6;Mon colis est arrivé abîmé, que faire ?;colis-abime
+q7;Quelle est la durée de la garantie ?;garantie
+q8;Puis-je payer en plusieurs fois ?;paiement-en-plusieurs-fois
+q9;Quels moyens de paiement acceptez-vous ?;moyens-de-paiement
+q10;Comment annuler ma commande ?;annulation
+q11;Quel est le salaire du directeur ?;
+q12;Avez-vous un magasin à Lyon ?;

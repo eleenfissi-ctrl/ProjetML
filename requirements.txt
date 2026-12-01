@@ -1,0 +1,6 @@
+pydantic
+python-dotenv
+groq
+pymongo
+mongomock
+pytest
